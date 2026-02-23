@@ -1,0 +1,311 @@
+<!DOCTYPE html> <!-- HTML5 document structure -->
+<html lang="en"> <!-- English language for display -->
+<head> <!-- Head section: Page metadata and resources -->
+    <meta charset="UTF-8"> <!-- Character encoding for text display -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Mobile responsive scaling -->
+    <title>Social Space - Share Your World</title> <!-- Browser tab title -->
+    <link rel="stylesheet" href="styles.css"> <!-- Main visual styling file -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"> <!-- Modern font family -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Icon library for UI elements -->
+</head>
+<body> <!-- Visible page content container -->
+    <!-- Header: Top navigation bar visual design -->
+    <header class="header"> <!-- Page header with navigation styling -->
+        <div class="container"> <!-- Centered content container -->
+            <div class="header-content"> <!-- Centered content container with professional layout -->
+                <div class="nav-header-wrapper">
+                    <div class="logo"> <!-- Brand logo and text -->
+                        <img src="logo-small.svg" alt="Social Space" style="height: 32px; width: 32px;"> <!-- Small logo image -->
+                        <span>Social Space</span> <!-- Brand name text -->
+                    </div>
+                    <div class="search-container"> <!-- Search bar container -->
+                        <div class="search-box"> <!-- Search input wrapper -->
+                            <i class="fas fa-search search-icon"></i> <!-- Search icon -->
+                            <input type="text" class="search-input" placeholder="Search Social Space..."> <!-- Search input field -->
+                            <div class="search-suggestions" id="searchSuggestions"> <!-- Search suggestions dropdown -->
+                                <!-- Suggestions will be populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-actions"> <!-- Right-side action buttons -->
+                        <nav class="nav-menu"> <!-- Navigation menu visual layout -->
+                            <a href="#" class="nav-item active"><i class="fas fa-home"></i> Home</a> <!-- Active navigation link -->
+                            <a href="#" class="nav-item"><i class="fas fa-compass"></i> Explore</a> <!-- Navigation link -->
+                            <a href="#" class="nav-item"><i class="fas fa-comment"></i> Messages</a> <!-- Navigation link -->
+                            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a> <!-- Navigation link -->
+                            <a href="#" class="nav-item"><i class="fas fa-user"></i> Profile</a> <!-- Navigation link -->
+                        </nav>
+                    </div>
+                </div>
+                <div class="stories-section">
+                    <div class="your-story">
+                        <div class="story-avatar">
+                            <img src="https://picsum.photos/seed/cat/50/50.jpg" alt="Your Story" class="story-img">
+                            <div class="story-plus">+</div>
+                        </div>
+                        <span class="story-label">Your Story</span>
+                    </div>
+                    <div class="stories-container">
+                        <div class="story-item">
+                            <img src="https://picsum.photos/seed/user2/50/50.jpg" alt="Story" class="story-img">
+                            <span class="story-username">@alexj</span>
+                        </div>
+                        <div class="story-item">
+                            <img src="https://picsum.photos/seed/user3/50/50.jpg" alt="Story" class="story-img">
+                            <span class="story-username">@sarahm</span>
+                        </div>
+                        <div class="story-item">
+                            <img src="https://picsum.photos/seed/user4/50/50.jpg" alt="Story" class="story-img">
+                            <span class="story-username">@mike</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content: Central page layout area -->
+    <main class="main-content"> <!-- Main content wrapper styling -->
+        <div class="container"> <!-- Centered content container -->
+            <div class="content-grid"> <!-- Grid layout for content columns -->
+                <!-- Left Sidebar: Side panel design -->
+                <aside class="sidebar left-sidebar"> <!-- Left sidebar visual styling -->
+                    <div class="profile-card"> <!-- User profile display card -->
+                        <div class="profile-avatar"> <!-- Circular profile picture -->
+                            <img src="https://picsum.photos/seed/cat/100/100.jpg" alt="Profile"> <!-- Profile image -->
+                        </div>
+                        <div class="profile-info"> <!-- Profile text information -->
+                            <h3>Jenny Rose Padillo</h3> <!-- User name heading -->
+                            <p>@jenjen</p> <!-- Username text -->
+                        </div>
+                        <div class="profile-stats"> <!-- Statistics display grid -->
+                            <div class="stat"> <!-- Single statistic item -->
+                                <span class="stat-number">142</span> <!-- Large number display -->
+                                <span class="stat-label">Posts</span> <!-- Small label text -->
+                            </div>
+                            <div class="stat"> <!-- Single statistic item -->
+                                <span class="stat-number">2.8K</span> <!-- Large number display -->
+                                <span class="stat-label">Followers</span> <!-- Small label text -->
+                            </div>
+                            <div class="stat"> <!-- Single statistic item -->
+                                <span class="stat-number">891</span> <!-- Large number display -->
+                                <span class="stat-label">Following</span> <!-- Small label text -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trending-section"> <!-- Trending topics display -->
+                        <h3><i class="fas fa-fire"></i> Trending Now</h3> <!-- Section title with icon -->
+                        <div class="trending-items"> <!-- Trending items list -->
+                            <div class="trending-item"> <!-- Single trending topic -->
+                                <span class="trending-tag">#TechInnovation</span> <!-- Hashtag styling -->
+                                <span class="trending-count">12.5K posts</span> <!-- Post count display -->
+                            </div>
+                            <div class="trending-item"> <!-- Single trending topic -->
+                                <span class="trending-tag">#DesignInspiration</span> <!-- Hashtag styling -->
+                                <span class="trending-count">8.3K posts</span> <!-- Post count display -->
+                            </div>
+                            <div class="trending-item"> <!-- Single trending topic -->
+                                <span class="trending-tag">#WebDevelopment</span> <!-- Hashtag styling -->
+                                <span class="trending-count">6.7K posts</span> <!-- Post count display -->
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Feed -->
+                <section class="feed">
+                    <!-- Create Post Card -->
+                    <div class="create-post-card" id="createPostCard">
+                        <div class="create-post-header">
+                            <img src="https://picsum.photos/seed/cat/40/40.jpg" alt="User" class="user-avatar">
+                            <textarea placeholder="What's on your mind?" id="postContent"></textarea>
+                        </div>
+                        <div class="create-post-actions">
+                            <div class="post-options">
+                                <button class="option-btn ai-btn">
+                                    <i class="fas fa-magic"></i> AI Generate
+                                </button>
+                                <button class="option-btn">
+                                    <i class="fas fa-video"></i> Video
+                                </button>
+                                <button class="option-btn">
+                                    <i class="fas fa-poll"></i> Poll
+                                </button>
+                                <button class="option-btn">
+                                    <i class="fas fa-image"></i> Image
+                                </button>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn-primary ai-enhance-btn">
+                                    <i class="fas fa-sparkles"></i> AI Enhance
+                                </button>
+                                <button class="btn-primary">
+                                    <i class="fas fa-plus"></i> Create Post
+                                </button>
+                            </div>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <input type="file" id="videoInput" accept="video/*" style="display: none;">
+                        <div class="media-preview" id="mediaPreview"></div>
+                    </div>
+
+                    <!-- Posts Feed -->
+                    <div class="posts-container" id="postsContainer">
+                        <!-- Sample Post 1 -->
+                        <article class="post-card">
+                            <div class="post-header">
+                                <img src="https://picsum.photos/seed/user2/40/40.jpg" alt="User" class="user-avatar">
+                                <div class="post-meta">
+                                    <div class="user-info">
+                                        <h4>Sarah Chen</h4>
+                                        <span class="username">@sarahc</span>
+                                        <span class="timestamp">2 hours ago</span>
+                                    </div>
+                                    <div class="post-menu">
+                                        <button class="menu-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>Just launched my new portfolio website! 🚀 Check it out and let me know what you think. Built with React, TypeScript, and lots of coffee ☕</p>
+                                <div class="post-image">
+                                    <img src="https://picsum.photos/seed/portfolio/600/400.jpg" alt="Portfolio">
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="action-btn like-btn">
+                                    <i class="far fa-heart"></i> <span>234</span>
+                                </button>
+                                <button class="action-btn comment-btn">
+                                    <i class="far fa-comment"></i> <span>45</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <i class="fas fa-share"></i> <span>12</span>
+                                </button>
+                                <button class="action-btn save-btn">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Sample Post 2 -->
+                        <article class="post-card">
+                            <div class="post-header">
+                                <img src="https://picsum.photos/seed/user3/40/40.jpg" alt="User" class="user-avatar">
+                                <div class="post-meta">
+                                    <div class="user-info">
+                                        <h4>Mike Rodriguez</h4>
+                                        <span class="username">@mikerodriguez</span>
+                                        <span class="timestamp">5 hours ago</span>
+                                    </div>
+                                    <div class="post-menu">
+                                        <button class="menu-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="post-content">
+                                <p>Beautiful sunset from my hike today. Nature never fails to amaze! 🌄 #Nature #Photography #Hiking</p>
+                                <div class="post-image">
+                                    <img src="https://picsum.photos/seed/sunset/600/450.jpg" alt="Sunset">
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="action-btn like-btn">
+                                    <i class="far fa-heart"></i> <span>567</span>
+                                </button>
+                                <button class="action-btn comment-btn">
+                                    <i class="far fa-comment"></i> <span>89</span>
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <i class="fas fa-share"></i> <span>34</span>
+                                </button>
+                                <button class="action-btn save-btn">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Right Sidebar -->
+                <aside class="sidebar right-sidebar">
+                    <div class="suggestions-section">
+                        <h3>Who to Follow</h3>
+                        <div class="suggestion-list">
+                            <div class="suggestion-item">
+                                <img src="https://picsum.photos/seed/user4/40/40.jpg" alt="User" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h4>Emily Watson</h4>
+                                    <p>@emilywatson</p>
+                                </div>
+                                <button class="follow-btn">Follow</button>
+                            </div>
+                            <div class="suggestion-item">
+                                <img src="https://picsum.photos/seed/user5/40/40.jpg" alt="User" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h4>David Kim</h4>
+                                    <p>@davidkim</p>
+                                </div>
+                                <button class="follow-btn">Follow</button>
+                            </div>
+                            <div class="suggestion-item">
+                                <img src="https://picsum.photos/seed/user6/40/40.jpg" alt="User" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h4>Lisa Anderson</h4>
+                                    <p>@lisaa</p>
+                                </div>
+                                <button class="follow-btn">Follow</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-section">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-heart activity-icon"></i>
+                                <div class="activity-content">
+                                    <p><strong>John Doe</strong> liked your post</p>
+                                    <span class="activity-time">5 min ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-user-plus activity-icon"></i>
+                                <div class="activity-content">
+                                    <p><strong>Jane Smith</strong> started following you</p>
+                                    <span class="activity-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-comment activity-icon"></i>
+                                <div class="activity-content">
+                                    <p><strong>Bob Wilson</strong> commented on your photo</p>
+                                    <span class="activity-time">3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Social Space. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
