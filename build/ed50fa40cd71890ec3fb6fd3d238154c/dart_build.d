@@ -1,0 +1,1 @@
+ C:\\padillo-socialspace\\memory_map_app\\build\\ed50fa40cd71890ec3fb6fd3d238154c\\dart_build_result.json:  C:\\flutter\\bin\\cache\\dart-sdk\\version C:\\padillo-socialspace\\memory_map_app\\.dart_tool\\package_config.json C:\\padillo-socialspace\\memory_map_app\\pubspec.yaml c:\\padillo-socialspace\\memory_map_app\\.dart_tool\\package_config.json
