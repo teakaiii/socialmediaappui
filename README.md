@@ -1,40 +1,39 @@
-# Social Memories (社会的記憶)
+# Social Memories UI (社会的記憶)
 
-A beautiful map-based social journaling application where users can share personal memories by placing pins on a map. Built with Flutter for mobile and web platforms.
+A beautiful map-based social journaling application **UI-only demo** where users can share personal memories by placing pins on a map. Built with Flutter for mobile and web platforms.
 
 ## Features
 
-### Core Features
-- **Authentication**: User registration and login with profile management
-- **Map-Based Memory Sharing**: Place memories on Google Maps with location pins
-- **Memory Creation**: Add journal entries with optional images and locations
-- **Social Features**: Like, comment, and follow other users
-- **Feed View**: Browse recent memories from all users
-- **Profile Management**: View user profiles and their memories
+### UI Components Only
+- **Authentication UI**: User registration and login screens (visual only)
+- **Map-Based Memory Display**: Static map with location pins
+- **Memory Cards**: Visual representation of memory posts
+- **Social UI**: Like, comment, and follow buttons (visual only)
+- **Feed View**: Browse recent memories from demo data
+- **Profile UI**: User profile with stats and memories
 
 ### Technical Features
 - **Cross-Platform**: Works on both mobile (Android/iOS) and web
-- **Real-time Updates**: Live data synchronization with Firebase
-- **Location Services**: GPS integration for current location
-- **Image Upload**: Store and display memory photos
+- **Static Demo**: No backend functionality - pure UI demonstration
+- **Location Display**: OpenStreetMap integration for visual map
+- **Mock Data**: Pre-populated sample content
 - **Responsive Design**: Ghibli-inspired UI with soft pastel colors
 
 ## Tech Stack
 
 - **Frontend**: Flutter with Dart
-- **Backend**: Firebase (Firestore, Authentication, Storage)
-- **Maps**: Google Maps Flutter
-- **State Management**: Provider pattern
+- **Maps**: flutter_map with OpenStreetMap (display only)
 - **UI**: Custom Ghibli-inspired theme
+- **State**: No state management - static UI only
 
 ## Project Structure
 
 ```
 lib/
-├── models/           # Data models (User, Post, Comment, Follow)
-├── services/         # Firebase and API services
-├── providers/        # State management providers
-├── screens/          # App screens (auth, map, profile, etc.)
+├── models/           # Data models (for UI structure only)
+├── services/         # Mock services (no real functionality)
+├── providers/        # Removed - no state management
+├── screens/          # UI screens (static demo)
 ├── widgets/          # Reusable UI components
 ├── theme/            # App theme and styling
 └── utils/            # Utility functions
@@ -44,15 +43,13 @@ lib/
 
 ### Prerequisites
 - Flutter SDK (>=3.10.0)
-- Firebase project
-- Google Maps API key
 
 ### Setup
 
-1. **Clone the repository**
+1. **Clone repository**
    ```bash
-   git clone <repository-url>
-   cd memory_map_app
+   git clone https://github.com/teakaiii/socialmediaappui.git
+   cd socialmediaappui
    ```
 
 2. **Install dependencies**
@@ -60,33 +57,8 @@ lib/
    flutter pub get
    ```
 
-3. **Firebase Setup**
-   - Create a new Firebase project
-   - Enable Authentication (Email/Password)
-   - Set up Firestore database
-   - Configure Firebase Storage
-   - Download configuration files:
-     - Android: `google-services.json` → `android/app/`
-     - iOS: `GoogleService-Info.plist` → `ios/Runner/`
-     - Web: Firebase config → `web/index.html`
-
-4. **Google Maps Setup**
-   - Get Google Maps API key from Google Cloud Console
-   - Enable Maps SDK for Android, iOS, and Web
-   - Add API key to:
-     - Android: `android/app/src/main/AndroidManifest.xml`
-     - iOS: `ios/Runner/AppDelegate.swift`
-     - Web: `web/index.html`
-
-5. **Update Firebase Configuration**
-   - Edit `lib/firebase_options.dart` with your Firebase config
-   - Replace placeholder API keys and project IDs
-
-6. **Run the app**
+3. **Run the app**
    ```bash
-   # For development
-   flutter run
-
    # For web
    flutter run -d chrome
 
@@ -96,72 +68,6 @@ lib/
    # For iOS
    flutter run -d ios
    ```
-
-## Firebase Data Model
-
-### Users Collection
-```javascript
-{
-  uid: string,
-  username: string,
-  email: string,
-  profileImageUrl?: string,
-  bio?: string,
-  followersCount: number,
-  followingCount: number,
-  createdAt: timestamp,
-  lastActive: timestamp
-}
-```
-
-### Posts Collection
-```javascript
-{
-  userId: string,
-  username: string,
-  userProfileImage?: string,
-  title: string,
-  content: string,
-  imageUrl?: string,
-  latitude: number,
-  longitude: number,
-  likesCount: number,
-  commentsCount: number,
-  createdAt: timestamp,
-  updatedAt?: timestamp
-}
-```
-
-### Comments Collection
-```javascript
-{
-  postId: string,
-  userId: string,
-  username: string,
-  userProfileImage?: string,
-  content: string,
-  createdAt: timestamp,
-  updatedAt?: timestamp
-}
-```
-
-### Likes Collection
-```javascript
-{
-  postId: string,
-  userId: string,
-  createdAt: timestamp
-}
-```
-
-### Followers/Following Collections
-```javascript
-{
-  followerId: string,
-  followingId: string,
-  createdAt: timestamp
-}
-```
 
 ## UI Design
 
@@ -173,50 +79,20 @@ The app features a Ghibli-inspired design with:
 
 ## Key Screens
 
-1. **Login/Register**: User authentication with email/password
-2. **Map Screen**: Main view with Google Maps and memory pins
-3. **Create Memory**: Form to add new memories with location and images
-4. **Profile Screen**: User profile with memories and stats
-5. **Feed Screen**: List view of recent memories
-6. **Memory Details**: Bottom sheet showing full memory information
+1. **UI Demo Screen**: Main screen showing all UI components
+2. **Map Preview**: Static map with sample memory pins
+3. **Memory Cards**: Visual representation of social posts
+4. **User Profile**: Demo profile with stats and information
+5. **Bottom Navigation**: Visual navigation preview
 
-## Social Features
+## Important Notes
 
-- **Follow/Unfollow**: Connect with other users
-- **Like/Unlike**: Show appreciation for memories
-- **Comments**: Engage in discussions about memories
-- **User Profiles**: View user information and their memories
-- **Activity Tracking**: Monitor followers, following, and engagement
-
-## Development Notes
-
-### State Management
-- Uses Provider pattern for state management
-- Separate providers for auth, posts, map, and social features
-- Reactive UI updates with ChangeNotifier
-
-### Error Handling
-- Comprehensive error handling throughout the app
-- User-friendly error messages
-- Graceful fallbacks for network issues
-
-### Performance
-- Efficient image caching with cached_network_image
-- Lazy loading for large lists
-- Optimized Firestore queries
-
-### Security
-- Firebase security rules for data protection
-- Input validation and sanitization
-- Secure file uploads
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+⚠️ **This is a UI-only demonstration**
+- No backend functionality
+- No data persistence
+- No real user authentication
+- No actual social features
+- All data is mock/demo data
 
 ## License
 
@@ -228,14 +104,3 @@ For issues and questions:
 - Create an issue in the repository
 - Check the documentation
 - Review existing issues for solutions
-
-## Future Enhancements
-
-- [ ] Push notifications for new followers/likes
-- [ ] Memory search and filtering
-- [ ] Memory collections/categories
-- [ ] Offline mode support
-- [ ] Video memory support
-- [ ] Memory sharing to social media
-- [ ] Advanced privacy settings
-- [ ] Memory analytics and insights
